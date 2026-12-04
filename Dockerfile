@@ -8,13 +8,18 @@ RUN npm run build
 
 # --- API + static files in one image ---
 FROM python:3.12-slim
+LABEL org.opencontainers.image.source="https://github.com/iammdsajedulislam/sales-ai-assistant"
+LABEL org.opencontainers.image.description="Sales AI Assistant: AI-powered sales analytics chatbot dashboard"
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app/backend
 COPY backend/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 COPY backend/ ./
 COPY --from=web /web/dist /app/frontend/dist
-RUN useradd --create-home appuser && chown -R appuser /app
+RUN useradd --create-home appuser && mkdir -p /data && chown -R appuser /app /data
 USER appuser
+# Default: SQLite file on the /data volume. Set DATABASE_URL to use PostgreSQL instead.
+ENV DATABASE_URL=sqlite:////data/sales_ai.db
+VOLUME ["/data"]
 EXPOSE 8000
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2", "--proxy-headers"]

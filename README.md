@@ -210,7 +210,26 @@ The Claude integration also sends `fallbacks: "default"` (beta `server-side-fall
 
 ## 7. Deployment
 
-### Docker (recommended)
+### Ready-made Docker image (fastest)
+
+Every push to `main` publishes an image to GitHub Container Registry:
+`ghcr.io/iammdsajedulislam/sales-ai-assistant:latest`.
+
+The repository is private, so the image is too. Log in once with a GitHub personal access token that has the `read:packages` scope:
+
+```bash
+echo YOUR_GITHUB_TOKEN | docker login ghcr.io -u iammdsajedulislam --password-stdin
+```
+
+Run it. The data is stored in the `sales-ai-data` volume (SQLite), and sample data loads on the first start:
+
+```bash
+docker run -d --name sales-ai -p 8000:8000 -v sales-ai-data:/data -e JWT_SECRET=replace-with-a-long-random-string -e ANTHROPIC_API_KEY=your-claude-key -e ADMIN_PASSWORD=choose-a-strong-password ghcr.io/iammdsajedulislam/sales-ai-assistant:latest
+```
+
+The chatbot is then at `http://<server>:8000/chat`. To update, run `docker pull` on the image, then remove and re-run the container; the data volume is kept. For PostgreSQL, add `-e DATABASE_URL=postgresql+psycopg://user:pass@host:5432/sales_ai`.
+
+### Docker Compose with PostgreSQL
 
 The root `Dockerfile` builds the React app and serves it from the FastAPI container, so a single service on port 8000 runs everything. `docker-compose.yml` adds PostgreSQL.
 
