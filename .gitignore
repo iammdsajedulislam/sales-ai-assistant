@@ -5,3 +5,8 @@ __pycache__/
 *.db
 *.db-journal
 .env
+
+# Codespaces run files
+backend/.codespace_jwt_secret
+app.log
+*.db

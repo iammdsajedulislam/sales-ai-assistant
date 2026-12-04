@@ -211,6 +211,23 @@ The Claude integration also sends `fallbacks: "default"` (beta `server-side-fall
 
 ## 7. Deployment
 
+### Run it on GitHub (Codespaces, no install)
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/iammdsajedulislam/sales-ai-assistant?quickstart=1)
+
+1. Click the button above (or **Code → Codespaces → Create codespace on main** on the repository page).
+2. Wait 2-4 minutes the first time while it installs and builds. The app then starts by itself and opens in a new browser tab.
+   If no tab opens, go to the **Ports** tab at the bottom, and click the globe icon next to port **8000**.
+3. Log in with `admin@company.com` / `Admin@123`, then change the password in **Settings**.
+
+On first start the app imports `sample_data/synthetic_sales_1000_customers.csv`. Add more files under **Data Upload**.
+For Claude-powered answers, add a Codespaces secret named `ANTHROPIC_API_KEY`
+(GitHub → Settings → Codespaces → Secrets, allowed for this repository) and restart the codespace;
+without it the built-in answer engine is used.
+The link is private to you: only you (signed in to GitHub) can open it, unless you set port 8000 to **Public** in the Ports tab.
+A codespace stops after 30 minutes without use and keeps its data; open it again from **Code → Codespaces**.
+Codespaces is free up to a monthly allowance of hours on personal GitHub accounts.
+
 ### Ready-made Docker image (fastest)
 
 Every push to `main` publishes an image to GitHub Container Registry:
