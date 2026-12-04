@@ -496,7 +496,7 @@ class Analytics:
                 func.coalesce(func.sum(Sale.quantity), 0),
                 func.count(distinct(Sale.customer_id)),
             )
-            .join(join_model, on)
+            .outerjoin(join_model, on)  # keep sales with no team (files without a Team column)
             .where(Sale.sale_date.between(period.start, period.end))
             .group_by(key_col, label_col)
         )
@@ -506,7 +506,7 @@ class Analytics:
         for key, label, rev, orders, units, custs in rows:
             rev = _f(rev)
             out.append({
-                "name": label if label is not None else "(not set)",
+                "name": label if label is not None else ("No team" if group_by == "team" else "(not set)"),
                 "revenue": rev,
                 "orders": int(orders),
                 "units": _f(units),

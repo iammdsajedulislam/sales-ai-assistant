@@ -200,3 +200,24 @@ def clear_sales_data(db: Session) -> None:
     db.execute(delete(Team))
     db.execute(delete(AppSetting).where(AppSetting.key == "sample_data_loaded"))
     db.commit()
+
+
+def import_seed_file(db: Session, path) -> dict:
+    """Import a company sales file on first start, recorded as an upload like any other."""
+    from pathlib import Path
+
+    from .importer import import_sales, read_table
+
+    path = Path(path)
+    df = read_table(path.name, path.read_bytes())
+    upload = Upload(filename=path.name, kind="sales", status="processing")
+    db.add(upload)
+    db.flush()
+    result = import_sales(db, df, upload=upload)
+    upload.status = "completed"
+    upload.rows_total, upload.rows_imported = result.rows_total, result.rows_imported
+    upload.rows_skipped, upload.rows_rejected = result.rows_skipped, result.rows_rejected
+    upload.errors = result.errors
+    db.commit()
+    return {"rows_total": result.rows_total, "rows_imported": result.rows_imported,
+            "rows_rejected": result.rows_rejected}
