@@ -171,6 +171,13 @@ class ImportResult:
             self.errors.append({"row": row, "error": msg})
 
 
+def name_from_email(email: str) -> str:
+    """'tania.parvin@demo.com' -> 'Tania Parvin' (used when a file gives only the email)."""
+    local = email.split("@")[0]
+    words = [w for w in re.split(r"[._\-+]+", local) if w and not w.isdigit()]
+    return " ".join(w.capitalize() for w in words) or email
+
+
 class _Cache:
     """Get-or-create dimension rows without a query per row."""
 
@@ -178,6 +185,7 @@ class _Cache:
         self.db, self.r = db, result
         self.teams = {t.name.lower(): t for t in db.scalars(select(Team))}
         self.sps = {s.name.lower(): s for s in db.scalars(select(Salesperson))}
+        self.sp_emails = {s.email.lower(): s for s in self.sps.values() if s.email}
         self.products = {p.name.lower(): p for p in db.scalars(select(Product))}
         self.skus = {p.sku.lower(): p for p in self.products.values() if p.sku}
         self.customers = {c.name.lower(): c for c in db.scalars(select(Customer))}
@@ -194,13 +202,19 @@ class _Cache:
             self.r.created["teams"].append(name)
         return t
 
-    def salesperson(self, name: str, team: Team | None, email: str | None) -> Salesperson:
-        s = self.sps.get(name.lower())
+    def salesperson(self, name: str | None, team: Team | None, email: str | None) -> Salesperson:
+        s = self.sp_emails.get(email.lower()) if email else None
+        if s is None and not name:
+            name = name_from_email(email or "")
+        if s is None:
+            s = self.sps.get(name.lower())
         if s is None:
             s = Salesperson(name=name, team_id=team.id if team else None, email=email)
             self.db.add(s)
             self.db.flush()
             self.sps[name.lower()] = s
+            if email:
+                self.sp_emails[email.lower()] = s
             self.r.created["salespeople"].append(name)
         elif team and s.team_id is None:
             s.team_id = team.id
@@ -236,7 +250,8 @@ def import_sales(db: Session, df: pd.DataFrame, upload: Upload | None = None, dr
     r = ImportResult(rows_total=len(df))
     mapping = map_columns(list(df.columns), SALES_ALIASES)
     r.column_mapping = mapping
-    missing = [f for f in SALES_REQUIRED if f not in mapping]
+    missing = [f for f in SALES_REQUIRED if f not in mapping
+               and not (f == "salesperson" and "salesperson_email" in mapping)]
     if "amount" not in mapping and not {"quantity", "unit_price"} <= set(mapping):
         missing.append("amount (or quantity + unit price)")
     if missing:
@@ -261,9 +276,10 @@ def import_sales(db: Session, df: pd.DataFrame, upload: Upload | None = None, dr
             sale_date = _date(get(row, "sale_date"))
             order_id = _text(get(row, "order_id"))
             sp_name = _text(get(row, "salesperson"))
+            sp_email = _text(get(row, "salesperson_email"))
             cust_name = _text(get(row, "customer"))
             prod_name = _text(get(row, "product"))
-            for label, val in (("order id", order_id), ("salesperson", sp_name),
+            for label, val in (("order id", order_id), ("salesperson", sp_name or sp_email),
                                ("customer", cust_name), ("product", prod_name)):
                 if not val:
                     raise ValueError(f"{label} is missing")
@@ -290,7 +306,7 @@ def import_sales(db: Session, df: pd.DataFrame, upload: Upload | None = None, dr
             continue
 
         team = cache.team(_text(get(row, "team")))
-        sp = cache.salesperson(sp_name, team, _text(get(row, "salesperson_email")))
+        sp = cache.salesperson(sp_name, team, sp_email)
         prod = cache.product(prod_name, _text(get(row, "sku")), _text(get(row, "category")), price)
         cust = cache.customer(cust_name, _text(get(row, "customer_city")), _text(get(row, "customer_segment")))
         key = (order_id, prod.id)

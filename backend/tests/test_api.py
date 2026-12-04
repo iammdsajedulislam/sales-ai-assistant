@@ -185,3 +185,20 @@ def test_user_management(client, admin_h):
     uid = r.json()["id"]
     client.delete(f"/api/users/{uid}", headers=admin_h)
     assert client.post("/api/auth/login", json={"email": "m.sylhet@company.com", "password": "Passw0rd!"}).status_code == 403
+
+
+def test_upload_with_salesperson_email_only(client, admin_h):
+    rows = [
+        {"date": "2026-02-03", "order_id": "EM-1", "salesperson_email": "laila.noor@demo.com",
+         "customer": "Email Client", "product": "Widget", "quantity": 2, "amount": 500},
+        {"date": "2026-02-04", "order_id": "EM-2", "salesperson_email": "laila.noor@demo.com",
+         "customer": "Email Client", "product": "Widget", "quantity": 1, "amount": 250.5},
+    ]
+    body = client.post("/api/data/upload/sales", files={"file": ("e.csv", _csv(rows), "text/csv")},
+                       headers=admin_h).json()
+    assert body["rows_imported"] == 2 and body["rows_rejected"] == 0, body
+    assert body["created"]["salespeople"] == ["Laila Noor"]
+    rep = client.get("/api/reports", params={"type": "summary", "salesperson": "Laila Noor",
+                                             "start_date": "2026-02-01", "end_date": "2026-02-28"},
+                     headers=admin_h).json()
+    assert rep["result"]["metrics"]["revenue"] == 750.5

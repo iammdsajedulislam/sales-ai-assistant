@@ -13,7 +13,7 @@ from . import models  # noqa: F401  (register tables)
 from .config import settings
 from .database import Base, SessionLocal, engine
 from .routers import admin, analytics, auth, chat, data
-from .services.seed import ensure_admin, is_seeded, seed_sample_data
+from .services.seed import ensure_admin, import_seed_file, is_seeded, seed_sample_data
 
 logging.basicConfig(level=logging.INFO)
 log = logging.getLogger("sales_ai")
@@ -24,7 +24,11 @@ def init_db() -> None:
     with SessionLocal() as db:
         first_run = not is_seeded(db)
         ensure_admin(db)
-        if first_run and settings.seed_sample_data:
+        seed_file = Path(settings.seed_sales_file) if settings.seed_sales_file else None
+        if first_run and seed_file and seed_file.is_file():
+            info = import_seed_file(db, seed_file)
+            log.info("Imported %s: %s", seed_file.name, info)
+        elif first_run and settings.seed_sample_data:
             info = seed_sample_data(db)
             log.info("Loaded sample data: %s", info)
 

@@ -200,6 +200,7 @@ All writes go through `services/importer.py` (`import_sales`, `import_targets`),
 | `CLAUDE_MAX_TOOL_ROUNDS` | `8` | Safety cap on tool calls per question |
 | `AI_MODE` | `auto` | `auto` (Claude if a key is set) or `rules` (never call Claude) |
 | `SEED_SAMPLE_DATA` | `true` | Load sample data on the first start (empty database only) |
+| `SEED_SALES_FILE` | Docker: `/app/sample_data/synthetic_sales_1000_customers.csv` | CSV/Excel sales file imported on the first start instead of the generated sample data. It is recorded under Data Upload like any upload |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | `admin@company.com` / `Admin@123` | First admin account |
 | `DEFAULT_CURRENCY` | `BDT` | Currency code shown with amounts (editable in Settings) |
 | `MAX_UPLOAD_MB` | `25` | Upload size limit |

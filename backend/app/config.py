@@ -47,6 +47,9 @@ class Settings:
     ai_mode: str = os.getenv("AI_MODE", "auto")  # auto | claude | rules
     # Bootstrap
     seed_sample_data: bool = _bool("SEED_SAMPLE_DATA", True)
+    # CSV or Excel sales file imported on first start (empty database). Takes the place of
+    # the generated sample data when set and the file exists.
+    seed_sales_file: str = os.getenv("SEED_SALES_FILE", "")
     admin_email: str = os.getenv("ADMIN_EMAIL", "admin@company.com")
     admin_password: str = os.getenv("ADMIN_PASSWORD", "Admin@123")
     default_currency: str = os.getenv("DEFAULT_CURRENCY", "BDT")
