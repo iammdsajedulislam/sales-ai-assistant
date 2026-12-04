@@ -1,0 +1,43 @@
+Date,Order ID,Salesperson,Team,Customer,Customer City,Customer Segment,Product,SKU,Category,Quantity,Unit Price,Discount,Amount
+2026-12-02,UPL-9000,Nusrat Jahan,Dhaka,Padma Logistics,Dhaka,SME,Installation & Setup Service,SKU-5001,Services,1,12000,600.0,11400.0
+2026-12-04,UPL-9001,Sabbir Rahman,Chattogram,Meghna Foods,Chattogram,Enterprise,WiFi 6 Access Point,SKU-1003,Networking,1,18500,0,18500
+2026-12-01,UPL-9002,Kamal Hasan,Sylhet,Meghna Foods,Chattogram,Enterprise,WiFi 6 Access Point,SKU-1003,Networking,1,18500,925.0,17575.0
+2026-12-01,UPL-9003,Rahim Ahmed,Dhaka,Meghna Foods,Chattogram,Enterprise,WiFi 6 Access Point,SKU-1003,Networking,1,18500,925.0,17575.0
+2026-11-30,UPL-9004,Kamal Hasan,Sylhet,Meghna Foods,Chattogram,Enterprise,WiFi 6 Access Point,SKU-1003,Networking,1,18500,925.0,17575.0
+2026-11-28,UPL-9005,Nusrat Jahan,Dhaka,Delta Builders,Khulna,SME,Corporate Data SIM Pack,SKU-4001,Connectivity,2,5500,550.0,10450.0
+2026-12-04,UPL-9006,Tania Parvin,Khulna,Meghna Foods,Chattogram,Enterprise,Corporate Data SIM Pack,SKU-4001,Connectivity,1,5500,275.0,5225.0
+2026-11-30,UPL-9007,Nusrat Jahan,Dhaka,Padma Logistics,Dhaka,SME,Corporate Data SIM Pack,SKU-4001,Connectivity,1,5500,275.0,5225.0
+2026-12-04,UPL-9008,Tania Parvin,Khulna,Delta Builders,Khulna,SME,Smartphone S12,SKU-2002,Devices,5,32000,0,160000
+2026-12-01,UPL-9009,Tania Parvin,Khulna,Star Pharma,Sylhet,Enterprise,Installation & Setup Service,SKU-5001,Services,3,12000,0,36000
+2026-11-28,UPL-9010,Nusrat Jahan,Dhaka,Padma Logistics,Dhaka,SME,Smartphone S12,SKU-2002,Devices,3,32000,4800.0,91200.0
+2026-12-01,UPL-9011,Sabbir Rahman,Chattogram,Star Pharma,Sylhet,Enterprise,Installation & Setup Service,SKU-5001,Services,1,12000,0,12000
+2026-11-30,UPL-9012,Kamal Hasan,Sylhet,Star Pharma,Sylhet,Enterprise,Smartphone S12,SKU-2002,Devices,2,32000,0,64000
+2026-12-01,UPL-9013,Rahim Ahmed,Dhaka,Star Pharma,Sylhet,Enterprise,WiFi 6 Access Point,SKU-1003,Networking,3,18500,2775.0,52725.0
+2026-12-02,UPL-9014,Tania Parvin,Khulna,Delta Builders,Khulna,SME,Installation & Setup Service,SKU-5001,Services,1,12000,0,12000
+2026-12-02,UPL-9015,Kamal Hasan,Sylhet,Padma Logistics,Dhaka,SME,WiFi 6 Access Point,SKU-1003,Networking,3,18500,2775.0,52725.0
+2026-11-30,UPL-9016,Kamal Hasan,Sylhet,Delta Builders,Khulna,SME,Corporate Data SIM Pack,SKU-4001,Connectivity,3,5500,0,16500
+2026-12-01,UPL-9017,Sabbir Rahman,Chattogram,Padma Logistics,Dhaka,SME,Smartphone S12,SKU-2002,Devices,5,32000,0,160000
+2026-12-03,UPL-9018,Sabbir Rahman,Chattogram,Meghna Foods,Chattogram,Enterprise,Smartphone S12,SKU-2002,Devices,5,32000,0,160000
+2026-11-28,UPL-9019,Kamal Hasan,Sylhet,Meghna Foods,Chattogram,Enterprise,WiFi 6 Access Point,SKU-1003,Networking,5,18500,0,92500
+2026-11-30,UPL-9020,Sabbir Rahman,Chattogram,Delta Builders,Khulna,SME,Smartphone S12,SKU-2002,Devices,3,32000,4800.0,91200.0
+2026-12-01,UPL-9021,Sabbir Rahman,Chattogram,Meghna Foods,Chattogram,Enterprise,Installation & Setup Service,SKU-5001,Services,2,12000,0,24000
+2026-12-03,UPL-9022,Nusrat Jahan,Dhaka,Meghna Foods,Chattogram,Enterprise,Smartphone S12,SKU-2002,Devices,1,32000,0,32000
+2026-11-28,UPL-9023,Tania Parvin,Khulna,Star Pharma,Sylhet,Enterprise,Smartphone S12,SKU-2002,Devices,3,32000,0,96000
+2026-12-03,UPL-9024,Kamal Hasan,Sylhet,Star Pharma,Sylhet,Enterprise,Corporate Data SIM Pack,SKU-4001,Connectivity,2,5500,550.0,10450.0
+2026-11-28,UPL-9025,Tania Parvin,Khulna,Delta Builders,Khulna,SME,WiFi 6 Access Point,SKU-1003,Networking,5,18500,0,92500
+2026-12-01,UPL-9026,Kamal Hasan,Sylhet,Delta Builders,Khulna,SME,WiFi 6 Access Point,SKU-1003,Networking,5,18500,0,92500
+2026-12-03,UPL-9027,Rahim Ahmed,Dhaka,Delta Builders,Khulna,SME,Smartphone S12,SKU-2002,Devices,2,32000,0,64000
+2026-12-02,UPL-9028,Tania Parvin,Khulna,Padma Logistics,Dhaka,SME,WiFi 6 Access Point,SKU-1003,Networking,1,18500,925.0,17575.0
+2026-12-03,UPL-9029,Tania Parvin,Khulna,Star Pharma,Sylhet,Enterprise,WiFi 6 Access Point,SKU-1003,Networking,1,18500,0,18500
+2026-11-28,UPL-9030,Nusrat Jahan,Dhaka,Meghna Foods,Chattogram,Enterprise,Installation & Setup Service,SKU-5001,Services,3,12000,0,36000
+2026-11-30,UPL-9031,Sabbir Rahman,Chattogram,Padma Logistics,Dhaka,SME,Installation & Setup Service,SKU-5001,Services,1,12000,0,12000
+2026-12-01,UPL-9032,Kamal Hasan,Sylhet,Star Pharma,Sylhet,Enterprise,Installation & Setup Service,SKU-5001,Services,1,12000,0,12000
+2026-12-04,UPL-9033,Sabbir Rahman,Chattogram,Delta Builders,Khulna,SME,Corporate Data SIM Pack,SKU-4001,Connectivity,2,5500,550.0,10450.0
+2026-12-04,UPL-9034,Nusrat Jahan,Dhaka,Meghna Foods,Chattogram,Enterprise,Corporate Data SIM Pack,SKU-4001,Connectivity,1,5500,275.0,5225.0
+2026-12-02,UPL-9035,Rahim Ahmed,Dhaka,Star Pharma,Sylhet,Enterprise,Corporate Data SIM Pack,SKU-4001,Connectivity,2,5500,0,11000
+2026-11-28,UPL-9036,Nusrat Jahan,Dhaka,Meghna Foods,Chattogram,Enterprise,Corporate Data SIM Pack,SKU-4001,Connectivity,2,5500,0,11000
+2026-11-28,UPL-9037,Kamal Hasan,Sylhet,Meghna Foods,Chattogram,Enterprise,Smartphone S12,SKU-2002,Devices,5,32000,0,160000
+2026-11-29,UPL-9038,Rahim Ahmed,Dhaka,Star Pharma,Sylhet,Enterprise,WiFi 6 Access Point,SKU-1003,Networking,5,18500,0,92500
+2026-12-03,UPL-9039,Tania Parvin,Khulna,Delta Builders,Khulna,SME,Corporate Data SIM Pack,SKU-4001,Connectivity,3,5500,0,16500
+2026-12-04,UPL-BAD-1,,Dhaka,Padma Logistics,Dhaka,SME,Smartphone S12,SKU-2002,Devices,1,32000,0,32000
+31/31/2026,UPL-BAD-2,Rahim Ahmed,Dhaka,Padma Logistics,Dhaka,SME,Smartphone S12,SKU-2002,Devices,1,32000,0,32000
