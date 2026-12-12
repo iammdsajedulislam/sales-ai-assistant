@@ -1,6 +1,8 @@
 # Sales AI Assistant
 
-[![CI](https://github.com/iammdsajedulislam/sales-ai-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/iammdsajedulislam/sales-ai-assistant/actions/workflows/ci.yml)
+[![CI](https://github.com/iammdsajedulislam/sales-ai-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/iammdsajedulislam/sales-ai-assistant/actions/workflows/ci.yml) [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://sales-ai-assistant.streamlit.app)
+
+**Live demo:** https://sales-ai-assistant.streamlit.app (Streamlit edition, see [Deploy on Streamlit](#deploy-on-streamlit-community-cloud))
 
 An internal sales analytics app with an AI chatbot. Sales staff, managers and management ask questions in plain English ("Who is our top salesperson this month?") and get exact answers from the company's sales database, as text, KPI cards, tables and charts. Each user sees only the data their role allows.
 
@@ -211,6 +213,29 @@ The Claude integration also sends `fallbacks: "default"` (beta `server-side-fall
 
 ## 7. Deployment
 
+### Deploy on Streamlit Community Cloud
+
+**Live app: https://sales-ai-assistant.streamlit.app**
+
+`streamlit_app/` holds a one-file Streamlit edition of the app. It has the AI chat, the dashboard and Excel/CSV upload, with no database and no login, and it starts with fictional sample data. Uploaded files stay in the visitor's session and are not saved.
+
+To deploy your own copy (free):
+
+1. Sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub.
+2. Click **Create app → Deploy a public app from GitHub**, or open this prefilled link:
+   [Deploy this repo](https://share.streamlit.io/deploy?repository=iammdsajedulislam/sales-ai-assistant&branch=main&mainModule=streamlit_app/streamlit_app.py)
+3. Check the settings: repository `iammdsajedulislam/sales-ai-assistant`, branch `main`, main file `streamlit_app/streamlit_app.py`. Set **App URL** to `sales-ai-assistant`.
+4. Under **Advanced settings → Secrets**, add your Claude key so the chat works:
+   ```toml
+   ANTHROPIC_API_KEY = "sk-ant-..."
+   # optional: CLAUDE_MODEL = "claude-sonnet-5-5"
+   ```
+5. Click **Deploy**. The first start takes 2–3 minutes. Every push to `main` redeploys automatically.
+
+Without the key the Dashboard and Data tabs still work, and the Ask tab shows how to turn the AI on. A Streamlit app goes to sleep after a few days without visitors; anyone who opens the link can wake it with one click.
+
+Run it locally: `pip install -r streamlit_app/requirements.txt`, then `streamlit run streamlit_app/streamlit_app.py`.
+
 ### Run it on GitHub (Codespaces, no install)
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/iammdsajedulislam/sales-ai-assistant?quickstart=1)
@@ -299,6 +324,7 @@ sales-ai-assistant/
 │   └── requirements.txt
 ├── frontend/                  React + TypeScript + Tailwind + Recharts
 ├── sample_data/               example upload files
+├── streamlit_app/             one-file Streamlit edition (Streamlit Community Cloud)
 ├── Dockerfile
 └── docker-compose.yml
 ```
